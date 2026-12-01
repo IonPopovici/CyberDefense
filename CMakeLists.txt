@@ -25,7 +25,13 @@ target_link_libraries(cyber_defense PRIVATE game_data game_persistence)
 
 include(CTest)
 if(BUILD_TESTING)
-    add_executable(lab5_tests tests/Lab3Tests.cpp Engine.cpp Renderer.cpp Listener.cpp)
-    target_link_libraries(lab5_tests PRIVATE game_data game_persistence)
-    add_test(NAME lab5_libraries_and_save COMMAND lab5_tests)
+    add_executable(data_types_tests tests/DataTypesTests.cpp)
+    target_link_libraries(data_types_tests PRIVATE game_data)
+    add_test(NAME data_types COMMAND data_types_tests)
+endif()
+
+find_package(Doxygen QUIET)
+if(DOXYGEN_FOUND)
+    doxygen_add_docs(api_docs ${CMAKE_CURRENT_SOURCE_DIR}
+        COMMENT "Generating Cyber Defense API documentation")
 endif()
